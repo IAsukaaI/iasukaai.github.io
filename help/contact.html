@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – asukaa.de</title>
+  <style>
+    :root {
+      --bg-main: #0E1117;
+      --bg-card: #161B26;
+      --bg-input: #0E1117;
+      --border: #262E3F;
+      --border-focus: #5865F2;
+      --text-primary: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --accent: #5865F2;
+      --accent-hover: #4752C4;
+      --success-bg: rgba(34, 197, 94, 0.12);
+      --success-text: #4ADE80;
+      --error-bg: rgba(239, 68, 68, 0.12);
+      --error-text: #F87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    .contact-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 520px;
+      padding: 32px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .contact-header {
+      margin-bottom: 24px;
+    }
+
+    .contact-header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .contact-header p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .contact-header a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact-header a:hover {
+      text-decoration: underline;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.2);
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      margin-top: 4px;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .checkbox-group label {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+
+    .checkbox-group a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .checkbox-group a:hover {
+      text-decoration: underline;
+    }
+
+    /* Honeypot against spam bots */
+    .hp-field {
+      display: none !important;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    button[type="submit"]:hover {
+      background-color: var(--accent-hover);
+    }
+
+    button[type="submit"]:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      display: none;
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .status-msg.success {
+      display: block;
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+    }
+
+    .status-msg.error {
+      display: block;
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border: 1px solid rgba(248, 113, 113, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="contact-card">
+    <div class="contact-header">
+      <h1>Contact</h1>
+      <p>Send me a message through the contact form or directly to <a href="mailto:contact@asukaa.de">contact@asukaa.de</a>.</p>
+    </div>
+
+    <form id="contact-form">
+      <!-- Spam protection (Honeypot) -->
+      <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off">
+
+      <div class="form-group">
+        <label for="name">Name / Discord Handle</label>
+        <input type="text" id="name" name="name" placeholder="e.g. Max or @maxondiscord" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Topic</label>
+        <select id="subject" name="subject" required>
+          <option value="" disabled selected>Please choose…</option>
+          <option value="General Inquiry">General Inquiry</option>
+          <option value="Lang!ley Support / Bug Report">Lang!ley Support / Bug Report</option>
+          <option value="Project / Cooperation">Project / Cooperation</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="What is it about?" required></textarea>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="privacy" name="privacy" required>
+        <label for="privacy">
+          I agree that my information may be stored for the purpose of processing this request. You can find details in the <a href="https://asukaa.de/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
+        </label>
+      </div>
+
+      <button type="submit" id="submit-btn">Send Message</button>
+
+      <div id="status-msg" class="status-msg" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <script>
+    // Enter your Discord webhook URL (or your Cloudflare Worker URL) here
+    const WEBHOOK_URL = 'https://discord.com/api/webhooks/1587939782577619016/7m0m3u_a5v3APRWsrm_3SZKYxAipEeUI61tQ470ICD6MQAX9toZ7iXxFD0471tZLxSfJ';
+
+    const form = document.getElementById('contact-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const statusMsg = document.getElementById('status-msg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Honeypot check (in case a bot fills out the hidden field)
+      if (form.querySelector('input[name="_gotcha"]').value) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+      statusMsg.className = 'status-msg';
+      statusMsg.textContent = '';
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value;
+      const message = document.getElementById('message').value.trim();
+
+      const payload = {
+        username: 'asukaa.de Contact',
+        embeds: [
+          {
+            title: `New Inquiry: ${subject}`,
+            color: 0x5865F2,
+            fields: [
+              { name: 'Name / Handle', value: name, inline: true },
+              { name: 'Email', value: email, inline: true },
+              { name: 'Message', value: message }
+            ],
+            footer: { text: 'Sent via asukaa.de' },
+            timestamp: new Date().toISOString()
+          }
+        ]
+      };
+
+      try {
+        const response = await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+          statusMsg.textContent = 'Thanks! Your message has been sent successfully.';
+          statusMsg.classList.add('success');
+          form.reset();
+        } else {
+          statusMsg.textContent = 'Failed to send. Please try again later.';
+          statusMsg.classList.add('error');
+        }
+      } catch (err) {
+        statusMsg.textContent = 'Network error. Please check your connection or email contact@asukaa.de.';
+        statusMsg.classList.add('error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+      }
+    });
+  </script>
+
+</body>
+</html>
